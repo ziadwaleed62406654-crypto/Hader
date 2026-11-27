@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الفعالية - حاضر</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo-area">
+        <span class="logo-badge">حاضر</span>
+        <span>منصة الفعاليات</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">الرئيسية</a>
+        <a href="/admin/login" class="nav-link">دخول المسؤول</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading" class="spinner"></div>
+    <div id="error-alert" class="alert alert-error" style="display: none;"></div>
+
+    <div id="content-area" class="details-container" style="display: none;">
+      <!-- تفاصيل الفعالية -->
+      <section class="details-card">
+        <div class="card-top">
+          <span id="event-type" class="event-type-badge"></span>
+          <span id="event-seats-badge" class="seats-badge"></span>
+        </div>
+        <h1 id="event-title" class="details-title"></h1>
+        
+        <div class="event-meta" style="margin-bottom: 1.5rem;">
+          <div class="meta-item">
+            <span>🕒</span>
+            <strong style="margin-left: 0.25rem;">الموعد:</strong>
+            <span id="event-date"></span>
+          </div>
+          <div class="meta-item">
+            <span>📍</span>
+            <strong style="margin-left: 0.25rem;">المكان:</strong>
+            <span id="event-location"></span>
+          </div>
+          <div class="meta-item">
+            <span>👥</span>
+            <strong style="margin-left: 0.25rem;">السعة الإجمالية:</strong>
+            <span id="event-capacity"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 0.75rem; color: var(--secondary-color);">عن الفعالية:</h3>
+        <p id="event-description" class="details-desc"></p>
+      </section>
+
+      <!-- نموذج التسجيل -->
+      <section class="form-card">
+        <h2 style="font-size: 1.3rem; margin-bottom: 1.25rem; color: var(--secondary-color);">تسجيل الحضور</h2>
+        
+        <div id="register-error" class="alert alert-error" style="display: none;"></div>
+        <div id="full-notice" class="alert alert-error" style="display: none;">
+          ⚠️ عذراً، اكتملت المقاعد المتاحة لهذه الفعالية ولا يمكن استقبال تسجيلات جديدة.
+        </div>
+
+        <form id="registration-form">
+          <div class="form-group">
+            <label for="name">الاسم الكامل <span style="color: var(--danger-color);">*</span></label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني <span style="color: var(--danger-color);">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="example@domain.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">رقم الهاتف <span style="color: var(--danger-color);">*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="01xxxxxxxxx">
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-block" style="margin-top: 1rem;">
+            تأكيد التسجيل في الفعالية
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 منصة حاضر (Hader) لإدارة الفعاليات والتسجيل</p>
+  </footer>
+
+  <script src="/js/event.js"></script>
+</body>
+</html>

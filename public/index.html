@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاضر - منصة إدارة الفعاليات والتسجيل</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo-area">
+        <span class="logo-badge">حاضر</span>
+        <span>منصة الفعاليات</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link active">الرئيسية</a>
+        <a href="/admin/login" class="nav-link">دخول المسؤول</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>اكتشف الفعاليات القادمة وسجّل حضورك</h1>
+      <p>منصة حاضر تجمع لك ورش العمل، المحاضرات، واللقاءات التقنية في مكان واحد مع تجربة تسجيل سريعة ومباشرة.</p>
+    </section>
+
+    <div class="section-header">
+      <h2 class="section-title">
+        <span>📅</span> الفعاليات القادمة
+      </h2>
+    </div>
+
+    <div id="loading" class="spinner"></div>
+    <div id="error-message" class="alert alert-error" style="display: none;"></div>
+    <div id="no-events" class="alert alert-info" style="display: none;">لا توجد فعاليات قادمة متاحة حالياً، تابعنا قريباً للمزيد!</div>
+
+    <div id="events-container" class="events-grid"></div>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 منصة حاضر (Hader) لإدارة الفعاليات والتسجيل</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

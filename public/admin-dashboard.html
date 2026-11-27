@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المسؤول - حاضر</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo-area">
+        <span class="logo-badge">حاضر</span>
+        <span>لوحة تحكم المسؤول</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">الموقع العام</a>
+        <button id="logout-btn" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">تسجيل الخروج</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="admin-header">
+      <div>
+        <h1 style="font-size: 1.8rem; color: var(--secondary-color);">إدارة الفعاليات والمشاركين</h1>
+        <p style="color: var(--text-muted);">تحكم كامل بإضافة وتعديل وحذف الفعاليات والاطلاع على قوائم المسجلين</p>
+      </div>
+      <div>
+        <button id="open-create-modal-btn" class="btn btn-primary">
+          <span>➕</span> إضافة فعالية جديدة
+        </button>
+      </div>
+    </div>
+
+    <div id="dashboard-alert" class="alert alert-info" style="display: none;"></div>
+    <div id="loading" class="spinner"></div>
+
+    <div class="table-responsive" id="table-container" style="display: none;">
+      <table>
+        <thead>
+          <tr>
+            <th>اسم الفعالية</th>
+            <th>النوع</th>
+            <th>الموعد</th>
+            <th>المكان</th>
+            <th>السعة / المسجلين</th>
+            <th>المقاعد المتاحة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="events-tbody">
+          <!-- الفعاليات تضاف ديناميكياً هنا -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة / تعديل فعالية -->
+    <div id="event-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-title" style="font-size: 1.3rem; color: var(--secondary-color);">إضافة فعالية جديدة</h2>
+          <button id="close-event-modal" class="close-btn">&times;</button>
+        </div>
+
+        <div id="modal-alert" class="alert alert-error" style="display: none;"></div>
+
+        <form id="event-form">
+          <input type="hidden" id="event-id">
+
+          <div class="form-group">
+            <label for="event-title-input">عنوان الفعالية <span style="color: var(--danger-color);">*</span></label>
+            <input type="text" id="event-title-input" required placeholder="مثال: ورشة عمل الإسعافات الأولية">
+          </div>
+
+          <div class="form-group">
+            <label for="event-type-input">نوع الفعالية <span style="color: var(--danger-color);">*</span></label>
+            <select id="event-type-input" required>
+              <option value="ورشة عمل">ورشة عمل (Workshop)</option>
+              <option value="محاضرة">محاضرة (Lecture)</option>
+              <option value="لقاء">لقاء (Meetup)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="event-date-input">تاريخ ووقت الفعالية <span style="color: var(--danger-color);">*</span></label>
+            <input type="datetime-local" id="event-date-input" required>
+          </div>
+
+          <div class="form-group">
+            <label for="event-location-input">مكان الإقامة <span style="color: var(--danger-color);">*</span></label>
+            <input type="text" id="event-location-input" required placeholder="مثال: المنيا - قاعة المؤتمرات">
+          </div>
+
+          <div class="form-group">
+            <label for="event-capacity-input">السعة الاستيعابية (عدد المقاعد) <span style="color: var(--danger-color);">*</span></label>
+            <input type="number" id="event-capacity-input" min="1" step="1" required placeholder="مثال: 30">
+          </div>
+
+          <div class="form-group">
+            <label for="event-desc-input">تفاصيل ووصف الفعالية <span style="color: var(--danger-color);">*</span></label>
+            <textarea id="event-desc-input" rows="4" required placeholder="أدخل تفاصيل ومحاور الفعالية..."></textarea>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
+            <button type="button" id="cancel-event-modal" class="btn btn-secondary">إلغاء</button>
+            <button type="submit" id="save-event-btn" class="btn btn-primary">حفظ الفعالية</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- نافذة منبثقة لعرض قائمة المسجلين -->
+    <div id="attendees-modal" class="modal-overlay">
+      <div class="modal-card" style="max-width: 750px;">
+        <div class="modal-header">
+          <h2 id="attendees-modal-title" style="font-size: 1.3rem; color: var(--secondary-color);">قائمة المسجلين</h2>
+          <button id="close-attendees-modal" class="close-btn">&times;</button>
+        </div>
+
+        <div id="attendees-loading" class="spinner" style="display: none;"></div>
+        <div id="no-attendees-notice" class="alert alert-info" style="display: none;">لا يوجد مسجلين في هذه الفعالية حتى الآن.</div>
+
+        <div class="table-responsive" id="attendees-table-wrap" style="display: none;">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>البريد الإلكتروني</th>
+                <th>الهاتف</th>
+                <th>رمز التسجيل</th>
+                <th>تاريخ التسجيل</th>
+              </tr>
+            </thead>
+            <tbody id="attendees-tbody">
+              <!-- المسجلين يضافون هنا -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 منصة حاضر (Hader) لإدارة الفعاليات والتسجيل</p>
+  </footer>
+
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

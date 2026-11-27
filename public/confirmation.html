@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تأكيد التسجيل - حاضر</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo-area">
+        <span class="logo-badge">حاضر</span>
+        <span>منصة الفعاليات</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">الرئيسية</a>
+        <a href="/admin/login" class="nav-link">دخول المسؤول</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="confirmation-container">
+      <div id="success-view" style="display: none;">
+        <div class="success-icon">✓</div>
+        <h1 style="color: var(--secondary-color); font-size: 1.8rem; margin-bottom: 0.5rem;">تم التسجيل بنجاح!</h1>
+        <p id="event-info" style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem;">
+          تم تأكيد حجز مقعدك في الفعالية بنجاح.
+        </p>
+
+        <div class="code-box">
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">رمز التسجيل الخاص بك هو:</p>
+          <div id="registration-code" class="code-value"></div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+          احتفظ برمز التسجيل هذا كإثبات رسمي لحجزك عند الحضور إلى مقر الفعالية.
+        </p>
+
+        <a href="/" class="btn btn-primary" style="padding: 0.85rem 2rem;">العودة إلى الصفحة الرئيسية</a>
+      </div>
+
+      <div id="no-code-view" style="display: none;">
+        <div class="alert alert-error" style="text-align: right;">
+          ⚠️ لم يتم العثور على رمز تسجيل صالح. يرجى إتمام عملية التسجيل من صفحة الفعالية أولاً.
+        </div>
+        <a href="/" class="btn btn-secondary" style="margin-top: 1rem;">تصفح الفعاليات المتاحة</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 منصة حاضر (Hader) لإدارة الفعاليات والتسجيل</p>
+  </footer>
+
+  <script src="/js/confirmation.js"></script>
+</body>
+</html>
