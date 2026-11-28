@@ -9,6 +9,7 @@ const adminRoutes = require('./routes/admin');
 const { requireAdmin } = require('./middleware/auth');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 // Connect to MongoDB using process.env.MONGODB_URI
