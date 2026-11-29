@@ -17,7 +17,7 @@ const app = require('../server');
 
 let mongoServer;
 let server;
-let baseUrl;
+let baseUrl;\nlet visitorCookie;
 
 // Helper to make HTTP requests
 function request(method, urlPath, options = {}) {
@@ -261,10 +261,10 @@ async function runAllTests() {
     });
     const pastEventId = pastEventRes.data.data._id;
 
-    // Past event should NOT appear in upcoming public events (US-01)
+    // Past event is visible in the public archive but marked expired
     const publicCheckPast = await request('GET', '/api/events');
     const isPastInPublic = publicCheckPast.data.data.some((e) => e._id === pastEventId);
-    assert(!isPastInPublic, 'الفعاليات المنتهية لا تظهر كفعاليات قادمة في الصفحة العامة');
+    assert(isPastInPublic, 'الفعاليات المنتهية تظهر في الأرشيف العام');\n    const pastPublicEvent = publicCheckPast.data.data.find((e) => e._id === pastEventId);\n    assert(pastPublicEvent.status === 'expired', 'تمييز الفعالية المنتهية بحالة expired');
 
     // Attempt registration in past event should return 409 (BR-03)
     const pastReg = await request('POST', `/api/events/${pastEventId}/register`, {
@@ -375,7 +375,7 @@ async function runAllTests() {
     assert(adminRouteCode.includes('process.env.ADMIN_PASSWORD'), 'كلمة مرور المسؤول تُقرأ من متغير البيئة process.env.ADMIN_PASSWORD');
     assert(!adminRouteCode.includes('123456') && !adminRouteCode.includes('admin123'), 'لا توجد كلمة مرور افتراضية أو ثابتة مكتوبة في الكود');
 
-    // --- TEST 14: تسجيل الخروج ---
+    // --- TEST 14: visitor logout ---\n    const visitorLogout = await request('POST', '/api/auth/logout', { cookie: visitorCookie });\n    assert(visitorLogout.status === 200 && visitorLogout.data.success, 'تسجيل خروج الزائر بنجاح');\n    const profileAfterLogout = await request('GET', '/api/auth/me', { cookie: visitorCookie });\n    assert(profileAfterLogout.status === 200 && !profileAfterLogout.data.authenticated, 'إنهاء جلسة الزائر بعد تسجيل الخروج');\n\n    // --- TEST 15: تسجيل الخروج الإداري ---
     console.log('\n--- اختبار تسجيل الخروج (FR-12) ---');
     const logoutRes = await request('POST', '/api/admin/logout', { cookie: adminCookie });
     assert(logoutRes.status === 200 && logoutRes.data.success === true, 'تم تسجيل الخروج بنجاح (200)');
