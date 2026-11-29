@@ -46,7 +46,7 @@ router.post('/register', loginLimiter, async (req, res) => {
     if (typeof name !== 'string' || name.trim().length < 3 || name.trim().length > 100) {
       return res.status(400).json({ success: false, message: 'اكتب الاسم بالكامل (3 أحرف على الأقل)' });
     }
-    if (typeof email !== 'string' || !/^\\S+@\\S+\\.\\S+$/.test(email.trim())) {
+    if (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email.trim())) {
       return res.status(400).json({ success: false, message: 'البريد الإلكتروني غير صالح' });
     }
     if (typeof phone !== 'string' || phone.trim().length < 7 || phone.trim().length > 25) {
