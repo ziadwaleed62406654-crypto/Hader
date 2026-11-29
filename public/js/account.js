@@ -61,7 +61,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       const result = await response.json();
       if (!response.ok || !result.success) {
         message(result.message || 'تعذر إتمام العملية');
-        setMode(mode);
       } else {
         showProfile(result.user);
         if (new URLSearchParams(location.search).has('returnTo')) {
