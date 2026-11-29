@@ -6,6 +6,7 @@ const path = require('path');
 
 const eventRoutes = require('./routes/events');
 const adminRoutes = require('./routes/admin');
+const authRoutes = require('./routes/auth');
 const { requireAdmin } = require('./middleware/auth');
 
 const app = express();
@@ -48,6 +49,10 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+app.get('/account', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'account.html'));
+});
+
 app.get('/event', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'event.html'));
 });
@@ -70,6 +75,7 @@ app.get('/admin/dashboard', requireAdmin, (req, res) => {
 });
 
 // API Routes
+app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/admin', adminRoutes);
 
