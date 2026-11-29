@@ -111,6 +111,7 @@ router.get('/:id', async (req, res) => {
         location: event.location,
         capacity: event.capacity,
         availableSeats,
+        status: new Date(event.date) <= new Date() ? 'expired' : 'upcoming',
       },
     });
   } catch (error) {
