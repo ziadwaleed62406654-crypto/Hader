@@ -27,8 +27,9 @@ function request(method, urlPath, options = {}) {
     if (options.body && typeof options.body === 'object' && !headers['Content-Type']) {
       headers['Content-Type'] = 'application/json';
     }
-    if (options.cookie) {
-      headers['Cookie'] = options.cookie;
+    const requestCookie = options.cookie || (method === 'POST' && urlPath.startsWith('/api/events/') && urlPath.endsWith('/register') ? visitorCookie : null);
+    if (requestCookie) {
+      headers['Cookie'] = requestCookie;
     }
 
     const req = http.request(
