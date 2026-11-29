@@ -186,7 +186,6 @@ async function runAllTests() {
     assert(profileRes.status === 200 && profileRes.data.authenticated && profileRes.data.user.email === 'ali@example.com', 'استرجاع بيانات حساب الزائر');
     const wrongUserLogin = await request('POST', '/api/auth/login', { body: { email: 'ali@example.com', password: 'wrong-password' } });
     assert(wrongUserLogin.status === 401, 'رفض كلمة مرور الزائر الخاطئة');
-    console.log('\\n--- اختبار التسجيل وتوليد كود الحجز ---');
     console.log('\n--- اختبار التسجيل وتوليد كود الحجز ---');
     const reg1 = await request('POST', `/api/events/${testEventId}/register`, {
       body: { name: 'علي حسن', email: 'ali@example.com', phone: '01011112222' },
