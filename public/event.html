@@ -14,7 +14,7 @@
         <span>منصة الفعاليات</span>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link">الرئيسية</a>
+        <a href="/" class="nav-link">الرئيسية</a>\n        <a href="/account" class="nav-link">حسابي</a>
         <a href="/admin/login" class="nav-link">دخول المسؤول</a>
       </nav>
     </div>
@@ -64,26 +64,9 @@
           ⚠️ عذراً، اكتملت المقاعد المتاحة لهذه الفعالية ولا يمكن استقبال تسجيلات جديدة.
         </div>
 
-        <form id="registration-form">
-          <div class="form-group">
-            <label for="name">الاسم الكامل <span style="color: var(--danger-color);">*</span></label>
-            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
-          </div>
-
-          <div class="form-group">
-            <label for="email">البريد الإلكتروني <span style="color: var(--danger-color);">*</span></label>
-            <input type="email" id="email" name="email" required placeholder="example@domain.com">
-          </div>
-
-          <div class="form-group">
-            <label for="phone">رقم الهاتف <span style="color: var(--danger-color);">*</span></label>
-            <input type="tel" id="phone" name="phone" required placeholder="01xxxxxxxxx">
-          </div>
-
-          <button type="submit" id="submit-btn" class="btn btn-primary btn-block" style="margin-top: 1rem;">
-            تأكيد التسجيل في الفعالية
-          </button>
-        </form>
+        <div id="login-required" class="login-required" hidden><p>للتسجيل في الفعالية، سجّل الدخول إلى حسابك أولاً.</p><a id="login-redirect" class="btn btn-primary btn-block" href="/account">تسجيل الدخول أو إنشاء حساب</a></div>
+        <div id="user-registration-panel" hidden><div class="signed-user"><span class="profile-mark">✓</span><div><strong id="signed-user-name"></strong><p id="signed-user-email"></p><p id="signed-user-phone"></p></div></div><p class="form-hint">سيتم استخدام بيانات حسابك لإتمام التسجيل.</p><form id="registration-form"><button type="submit" id="submit-btn" class="btn btn-primary btn-block" style="margin-top:1rem">تأكيد التسجيل في الفعالية</button></form></div>
+        <div id="expired-notice" class="alert alert-error" style="display:none">انتهى موعد هذه الفعالية. يمكنك الاطلاع على تفاصيلها، لكن التسجيل لم يعد متاحاً.</div>
       </section>
     </div>
   </main>
