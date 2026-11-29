@@ -174,7 +174,19 @@ async function runAllTests() {
     const singleEvent = await request('GET', `/api/events/${testEventId}`);
     assert(singleEvent.status === 200 && singleEvent.data.data.availableSeats === 2, 'جلب تفاصيل فعالية واحدة بالمعرف بنجاح (200)');
 
-    // --- TEST 6: التسجيل في الفعالية وتوليد رمز التسجيل (FR-04, FR-09, US-03, US-04) ---
+    // --- TEST 6: visitor accounts and signed-in registration ---
+    console.log('\\n--- اختبار حساب الزائر والتسجيل ---');
+    const anonymousAttempt = await request('POST', `/api/events/${testEventId}/register`, { body: {} });
+    assert(anonymousAttempt.status === 401, 'اشتراط تسجيل الدخول قبل التسجيل في الفعالية');
+    const accountRes = await request('POST', '/api/auth/register', { body: { name: 'علي حسن', email: 'ali@example.com', phone: '01011112222', password: 'SecurePass123' } });
+    assert(accountRes.status === 201 && accountRes.data.success, 'إنشاء حساب زائر جديد بنجاح');
+    visitorCookie = accountRes.cookie;
+    assert(visitorCookie !== null, 'إنشاء جلسة دخول للزائر بعد التسجيل');
+    const profileRes = await request('GET', '/api/auth/me', { cookie: visitorCookie });
+    assert(profileRes.status === 200 && profileRes.data.authenticated && profileRes.data.user.email === 'ali@example.com', 'استرجاع بيانات حساب الزائر');
+    const wrongUserLogin = await request('POST', '/api/auth/login', { body: { email: 'ali@example.com', password: 'wrong-password' } });
+    assert(wrongUserLogin.status === 401, 'رفض كلمة مرور الزائر الخاطئة');
+    console.log('\\n--- اختبار التسجيل وتوليد كود الحجز ---');
     console.log('\n--- اختبار التسجيل وتوليد كود الحجز ---');
     const reg1 = await request('POST', `/api/events/${testEventId}/register`, {
       body: { name: 'علي حسن', email: 'ali@example.com', phone: '01011112222' },
@@ -192,6 +204,11 @@ async function runAllTests() {
       body: { name: 'علي حسن', email: 'ALI@example.com', phone: '01011112222' }, // Test case-insensitive normalization
     });
     assert(duplicateReg.status === 409 && duplicateReg.data.success === false, 'رفض التسجيل بنفس البريد الإلكتروني (409 Conflict)');
+
+    // Sign in as a second visitor to fill the second seat
+    const secondAccount = await request('POST', '/api/auth/register', { body: { name: 'سارة أحمد', email: 'sara@example.com', phone: '01033334444', password: 'SecurePass123' } });
+    assert(secondAccount.status === 201, 'إنشاء حساب مشارك ثانٍ');
+    visitorCookie = secondAccount.cookie;
 
     // Register second user (filling capacity: 2/2)
     const reg2 = await request('POST', `/api/events/${testEventId}/register`, {
