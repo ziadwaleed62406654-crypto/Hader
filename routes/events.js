@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const crypto = require('crypto');
 const Event = require('../models/Event');
 const Registration = require('../models/Registration');
+const User = require('../models/User');
 
 // Mutex queues keyed by eventId to ensure thread-safe capacity checking (BR-07)
 const registrationLocks = new Map();
@@ -32,12 +33,11 @@ function generateRegistrationCode() {
   return `HAD-${year}-${randomChars}`;
 }
 
-// GET /api/events - Retrieve upcoming events (FR-01, FR-02, BR-06)
+// GET /api/events - Return upcoming and expired events in separate status groups
 router.get('/', async (req, res) => {
   try {
     const now = new Date();
-    // Only upcoming events (date > now)
-    const events = await Event.find({ date: { $gt: now } }).sort({ date: 1 }).lean();
+    const events = await Event.find().sort({ date: 1 }).lean();
 
     const eventIds = events.map((e) => e._id);
     const registrationCounts = await Registration.aggregate([
@@ -62,6 +62,7 @@ router.get('/', async (req, res) => {
         location: event.location,
         capacity: event.capacity,
         availableSeats,
+        status: new Date(event.date) <= now ? 'expired' : 'upcoming',
       };
     });
 
@@ -130,7 +131,17 @@ router.post('/:id/register', async (req, res) => {
     });
   }
 
-  const { name, email, phone } = req.body || {};
+  if (!req.session || !req.session.userId || !mongoose.Types.ObjectId.isValid(req.session.userId)) {
+    return res.status(401).json({ success: false, message: 'سجّل الدخول أولاً لإتمام التسجيل' });
+  }
+  let accountUser;
+  try {
+    accountUser = await User.findById(req.session.userId).lean();
+  } catch (error) {
+    return res.status(401).json({ success: false, message: 'يرجى تسجيل الدخول مرة أخرى' });
+  }
+  if (!accountUser) return res.status(401).json({ success: false, message: 'يرجى تسجيل الدخول مرة أخرى' });
+  const { name, email, phone } = { name: accountUser.name, email: accountUser.email, phone: accountUser.phone };
 
   // BR-04: Server-side validation
   if (!name || typeof name !== 'string' || !name.trim()) {
@@ -200,6 +211,7 @@ router.post('/:id/register', async (req, res) => {
 
       const newRegistration = new Registration({
         eventId: event._id,
+        userId: accountUser._id,
         name: cleanName,
         email: cleanEmail,
         phone: cleanPhone,
