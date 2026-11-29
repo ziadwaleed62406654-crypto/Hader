@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>حسابي - حاضر</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header><div class="nav-container"><a href="/" class="logo-area"><span class="logo-badge">حاضر</span><span>منصة الفعاليات</span></a><nav class="nav-links"><a href="/" class="nav-link">الرئيسية</a><a href="/admin/login" class="nav-link">دخول المسؤول</a></nav></div></header>
+<main class="account-main">
+<section class="account-intro"><span class="eyebrow">مساحتك في حاضر</span><h1>حساب واحد، وتسجيل أسهل.</h1><p>أنشئ حسابك مرة واحدة، وستكون بياناتك جاهزة تلقائياً عند التسجيل في أي فعالية قادمة.</p></section>
+<section class="login-card account-card">
+<div class="account-tabs"><button type="button" class="account-tab active" data-mode="login">تسجيل الدخول</button><button type="button" class="account-tab" data-mode="register">إنشاء حساب</button></div>
+<div id="account-alert" class="alert" style="display:none"></div>
+<form id="account-form">
+<div class="form-group" id="name-group" hidden><label for="account-name">الاسم بالكامل</label><input id="account-name" autocomplete="name" minlength="3" maxlength="100"></div>
+<div class="form-group"><label for="account-email">البريد الإلكتروني</label><input id="account-email" type="email" autocomplete="email" required></div>
+<div class="form-group" id="phone-group" hidden><label for="account-phone">رقم الهاتف</label><input id="account-phone" type="tel" autocomplete="tel"></div>
+<div class="form-group"><label for="account-password">كلمة المرور</label><input id="account-password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></div>
+<button class="btn btn-primary btn-block" id="account-submit" type="submit">تسجيل الدخول</button>
+</form>
+<div id="account-profile" hidden><div class="profile-mark">✓</div><h2>أهلاً بك في حاضر</h2><p id="profile-name"></p><p id="profile-email" class="muted"></p><p id="profile-phone" class="muted"></p><button class="btn btn-secondary btn-block" id="account-logout" type="button">تسجيل الخروج</button><a class="btn btn-primary btn-block" href="/">استكشف الفعاليات</a></div>
+</section>
+</main><footer><p>جميع الحقوق محفوظة &copy; 2026 منصة حاضر (Hader)</p></footer><script src="/js/account.js"></script>
+</body></html>
